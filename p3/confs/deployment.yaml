@@ -1,5 +1,4 @@
-# IoT Application Deployment - mvan-pee
-
+# IoT Application Deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:

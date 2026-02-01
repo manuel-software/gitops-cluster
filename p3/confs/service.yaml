@@ -1,5 +1,4 @@
-# IoT Application Service - mvan-pee
-
+# IoT Application Service
 apiVersion: v1
 kind: Service
 metadata:
