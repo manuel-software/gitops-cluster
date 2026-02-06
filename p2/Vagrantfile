@@ -1,0 +1,19 @@
+# Part 2: Single VM with K3s server + 3 apps + Ingress
+# Hostname = your 42 login + S (change "msousaS" to your login if different)
+# IP: 192.168.56.110
+
+Vagrant.configure("2") do |config|
+  config.vm.synced_folder ".", "/vagrant", type: "virtualbox"
+
+  config.vm.define "msousaS" do |node|
+    node.vm.box = "generic/debian12"
+    node.vm.hostname = "msousaS"
+    node.vm.network :private_network, ip: "192.168.56.110"
+    node.vm.provision :shell, path: "scripts/bootstrap.sh"
+  end
+
+  config.vm.provider :virtualbox do |v|
+    v.memory = 1024
+    v.cpus = 1
+  end
+end
