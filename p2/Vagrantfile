@@ -1,5 +1,5 @@
 # Part 2: Single VM with K3s server + 3 apps + Ingress
-# Hostname = your 42 login + S (change "msousaS" to your login if different)
+# Hostname = msousaS
 # IP: 192.168.56.110
 
 Vagrant.configure("2") do |config|
