@@ -1,4 +1,11 @@
-# Part 2: K3s + 3 apps + Ingress
+# Part 2: K3s + 3 apps + Ingress (Traefik)
+#
+# NOTE: curl/kubectl commands must be run from a regular terminal (iTerm2,
+# Terminal.app), NOT from Cursor's integrated terminal (sandbox blocks
+# network access to VMs).
+
+# Automatically set KUBECONFIG for all kubectl commands
+export KUBECONFIG := $(shell pwd)/k3s.yaml
 
 up:
 	vagrant up
@@ -8,35 +15,40 @@ halt:
 
 destroy:
 	vagrant destroy -f
+	rm -rf .vagrant
 
 ssh:
 	vagrant ssh
 
-# Test routing (run from host; VM must be up)
+re: destroy up
+
 test:
 	@echo "=== app1.com -> app one ==="
-	@curl -s -H "Host: app1.com" http://192.168.56.110 | head -5
+	@curl -s -H "Host: app1.com" http://192.168.56.110
 	@echo ""
 	@echo "=== app2.com -> app two ==="
-	@curl -s -H "Host: app2.com" http://192.168.56.110 | head -5
+	@curl -s -H "Host: app2.com" http://192.168.56.110
 	@echo ""
 	@echo "=== default -> app three ==="
-	@curl -s http://192.168.56.110 | head -5
+	@curl -s http://192.168.56.110
 
-# Use kubeconfig from VM (after vagrant up, from host)
-# export KUBECONFIG=$(pwd)/k3s.yaml
-k_ingress:
+# kubectl commands (KUBECONFIG is set automatically above)
+ingress:
 	kubectl get ingress -o wide
 	kubectl describe ingress app-ingress
 
-k_deployments:
+deployments:
 	kubectl get deployments -o wide
 
-k_pods:
+pods:
 	kubectl get pods -o wide
 
-k_services:
+services:
 	kubectl get services -o wide
 
-k_nodes:
+nodes:
 	kubectl get nodes -o wide
+
+all: nodes deployments pods services ingress
+
+.PHONY: up halt destroy ssh re test ingress deployments pods services nodes all
