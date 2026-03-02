@@ -5,7 +5,7 @@
 # "2" = Vagrantfile format version (always "2" for modern Vagrant)
 Vagrant.configure("2") do |config|
 
-  # Define a single VM named "msousaS" (your 42 login + S, as required by subject)
+  # Define a single VM named "msousaS" (42 login + S, as required by subject)
   config.vm.define "msousaS" do |node|
 
     # Which OS image to download and use for this VM

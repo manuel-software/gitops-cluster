@@ -17,12 +17,21 @@ echo -e "${GREEN}Prerequisites OK${RESET}"
 
 # ── Step 2: Detect the network interface for flannel ─────────────────────────
 # The VM has multiple network interfaces:
-#   - eth0 / enp0s3: NAT (Vagrant default, can reach internet but not other VMs)
+#   - eth0 / enp0s3: NAT (Vagrant default, can reach internet but isolated)
 #   - eth1 / enp0s8: Private network (192.168.56.110, set in Vagrantfile)
 #
-# Flannel is K3s's internal networking plugin (CNI) that creates a virtual
-# network for pods. We need to tell it which interface to use for cluster
-# communication. We want the private network one (192.168.56.110).
+# WHAT IS FLANNEL?
+# Every pod in Kubernetes gets its own virtual IP (like 10.42.0.5). But pods
+# aren't real machines — they're just processes. Flannel is the networking
+# plugin (CNI = Container Network Interface) that creates and manages this
+# virtual pod network. It builds an overlay network on top of a real interface.
+#
+# WHY --flannel-iface?
+# Flannel needs a real network interface as its "backbone." If we don't
+# specify one, it might pick the NAT interface (eth0), and inter-node or
+# host-to-pod traffic would break. We point it at the private network
+# interface (the one with 192.168.56.110) so all pod traffic goes through
+# the right network.
 #
 # This command: finds the interface name that has IP 192.168.56.110 assigned.
 # If detection fails, falls back to "eth1" (the typical name).
@@ -103,7 +112,7 @@ kubectl --kubeconfig="$KUBECONFIG" apply -f /vagrant/confs/ingress.yaml
 
 echo -e "${GREEN}Part 2 bootstrap complete!${RESET}"
 echo ""
-echo "Test from host (use a regular terminal, not Cursor):"
+echo "Test from host (use a regular terminal):"
 echo "  curl -H 'Host: app1.com' http://192.168.56.110"
 echo "  curl -H 'Host: app2.com' http://192.168.56.110"
 echo "  curl http://192.168.56.110"
