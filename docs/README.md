@@ -10,6 +10,7 @@ This documentation covers all concepts needed to understand and defend this proj
 4. [Part 2: K3s and Applications](03-part2.md) — Deploying apps with Ingress
 5. [Part 3: K3d and Argo CD](04-part3.md) — GitOps and continuous deployment
 6. [Defense Q&A](05-defense-qa.md) — Common evaluation questions
+7. [Bonus: GitLab](06-bonus.md) — Local GitLab in the cluster
 
 ## How to Use
 

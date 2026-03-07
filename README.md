@@ -8,6 +8,7 @@ A 42 System Administration project introducing Kubernetes with K3s, K3d, Vagrant
 ├── p1/          # Part 1: K3s cluster with 2 VMs (Server + Worker)
 ├── p2/          # Part 2: K3s with 3 apps and Ingress routing
 ├── p3/          # Part 3: K3d with Argo CD (GitOps)
+├── bonus/       # Bonus: Local GitLab in the cluster
 └── docs/        # Documentation and study guide
 ```
 
@@ -15,7 +16,7 @@ A 42 System Administration project introducing Kubernetes with K3s, K3d, Vagrant
 
 See [docs/](docs/README.md) for:
 - Glossary of all terms
-- Concept explanations
+- Concept explanations per part
 - Defense Q&A preparation
 
 ## Quick Start
