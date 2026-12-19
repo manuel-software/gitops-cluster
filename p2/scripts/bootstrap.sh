@@ -5,7 +5,6 @@ set -e
 
 # Terminal colors for readable output
 GREEN="\033[32m"
-RED="\033[31m"
 RESET="\033[0m"
 
 # ── Step 1: Install prerequisites ────────────────────────────────────────────
@@ -58,7 +57,7 @@ curl -sfL https://get.k3s.io | sh -s - server \
   --bind-address=192.168.56.110 \
   --advertise-address=192.168.56.110 \
   --flannel-iface="$FLANNEL_IFACE"
-# Flags explained (same as Part 1, see docs/02-part1.md for details):
+# Flags explained (same as Part 1, see docs/part-1.mdx for details):
 #   --write-kubeconfig-mode 644  : kubeconfig readable by non-root users
 #   --tls-san="$(hostname)"      : add VM hostname to TLS cert
 #   --tls-san="192.168.56.110"   : add VM IP to TLS cert (for host kubectl)

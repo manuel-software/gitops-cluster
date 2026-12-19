@@ -1,0 +1,4 @@
+{
+  "title": "kubernetes lab",
+  "pages": ["index", "usage", "part-1", "part-2", "part-3", "testing", "explorer", "glossary", "prerequisites", "questions", "development"]
+}

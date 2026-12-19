@@ -1,6 +1,9 @@
-# Defense Q&A
+---
+title: "Questions"
+description: "Questions about the setup and their answers: cluster formation, ingress routing, replicas, GitOps and self-heal."
+---
 
-Common questions evaluators ask, and how to answer them. Organized by topic.
+Questions worth being able to answer about this setup, by topic.
 
 ---
 
@@ -129,7 +132,7 @@ default → `app-three`.
 
 ### "Why does app-two have 3 replicas?"
 
-The subject requires it. Practically: it demonstrates Kubernetes' ability to
+It demonstrates Kubernetes' ability to
 run multiple identical copies of an app. The Service load-balances across all 3
 replicas. If one pod dies, the Deployment creates a replacement to maintain 3.
 
@@ -225,7 +228,7 @@ Service, pods, etc.).
 ### "Update the application from v1 to v2"
 
 1. Open the deployment manifest in the Git repository
-2. Change `image: mvan-pee/iot-app:v1` to `image: mvan-pee/iot-app:v2`
+2. Change `image: mvpee/iot-app:v1` to `image: mvpee/iot-app:v2`
 3. Commit and push to GitHub
 4. Wait for Argo CD to detect the change (~3 minutes, or click "Refresh" in UI)
 5. Argo CD shows "OutOfSync" → then syncs automatically (or click "Sync")
@@ -276,8 +279,7 @@ never raw pods.
 
 ### "Why use Traefik instead of NGINX Ingress?"
 
-K3s includes Traefik by default — no installation needed. The subject doesn't
-mandate a specific Ingress Controller, just that routing works by Host header.
+K3s includes Traefik by default — no installation needed. Any Ingress Controller would do, as long as routing works by Host header.
 Traefik is simpler for K3s since it's already there. NGINX Ingress would also
 work but requires separate installation and configuration.
 

@@ -25,7 +25,7 @@ spec:
       containers:
       - name: iot-app
         # Change v1 to v2 to update application version
-        image: mvan-pee/iot-app:v1
+        image: mvpee/iot-app:v1
         imagePullPolicy: Always
 
         ports:

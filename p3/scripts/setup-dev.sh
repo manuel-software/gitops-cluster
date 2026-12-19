@@ -35,9 +35,6 @@ else
 fi
 echo ""
 
-# Get VM IP
-VM_IP=$(hostname -I | awk '{print $1}')
-
 echo "=========================================="
 echo " Dev Namespace Setup Complete!"
 echo "=========================================="

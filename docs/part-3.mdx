@@ -1,4 +1,7 @@
-# Part 3: K3d and Argo CD
+---
+title: "Part 3: K3d and Argo CD"
+description: "Part 3: k3d in Docker, Argo CD in its own namespace, and an app in dev deployed from git, with a v1 to v2 rollout from a commit."
+---
 
 GitOps-based continuous deployment using K3d and Argo CD.
 
@@ -198,15 +201,33 @@ Creates the `dev` namespace where your application will be deployed.
 ### Step 5: Configure Argo CD Application
 
 You tell Argo CD to watch a GitHub repo and deploy into the `dev` namespace.
-This can be done via the UI or CLI. Argo CD then:
+Here that is a manifest, `p3/argocd/application.yaml`, which `setup-argocd.sh`
+applies (the UI or the `argocd` CLI can do the same):
+
+```yaml
+spec:
+  source:
+    repoURL: https://github.com/mlrcbsousa/inception-of-things.git
+    targetRevision: main
+    path: p3/confs
+  destination:
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+```
+
+It lives outside `p3/confs` on purpose: Argo CD applies everything under the
+watched path into `dev`, and the Application belongs in `argocd`. Argo CD then:
 1. Reads `deployment.yaml`, `service.yaml`, `ingress.yaml` from the repo
 2. Applies them to the `dev` namespace
 3. Starts polling for changes
 
 ### Step 6: Update and watch
 
-Push a change to the Git repo (e.g., change `image: mvan-pee/iot-app:v1`
-to `image: mvan-pee/iot-app:v2`). Argo CD detects the diff and rolls out
+Push a change to the Git repo (e.g., change `image: mvpee/iot-app:v1`
+to `image: mvpee/iot-app:v2`). Argo CD detects the diff and rolls out
 the new version automatically.
 
 ---
@@ -263,7 +284,7 @@ and applies the update. Kubernetes then rolls out new pods.
 ### Q: What's the difference between v1 and v2 of the application?
 They're different Docker image tags. The actual difference depends on what
 the image author changed. In the deployment manifest, you change
-`image: mvan-pee/iot-app:v1` to `image: mvan-pee/iot-app:v2`. Argo CD
+`image: mvpee/iot-app:v1` to `image: mvpee/iot-app:v2`. Argo CD
 detects this change and triggers a rolling update.
 
 ### Q: What is a rolling update?

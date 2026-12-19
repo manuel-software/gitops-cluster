@@ -1,0 +1,53 @@
+---
+title: Usage
+description: "What each part needs and how to run it: Vagrant and VirtualBox for parts 1 and 2, Docker, kubectl and k3d for part 3."
+---
+
+## Part 1: two VMs
+
+Needs VirtualBox and Vagrant.
+
+```sh
+cd p1
+make up          # vagrant up: server at 192.168.56.110, worker at .111
+make ssh-s       # then: kubectl get nodes -o wide  (two nodes, Ready)
+make destroy
+```
+
+## Part 2: three apps, one IP
+
+```sh
+cd p2
+make up          # one VM, K3s, the apps and the ingress
+curl -H 'Host: app1.com' http://192.168.56.110   # Hello from app one
+curl -H 'Host: app2.com' http://192.168.56.110   # Hello from app two
+curl http://192.168.56.110                       # Hello from app three
+```
+
+`bootstrap.sh` copies the kubeconfig to `p2/k3s.yaml`, so `kubectl` works from the host too.
+
+## Part 3: Argo CD
+
+Needs Docker; `scripts/install.sh` installs Docker, kubectl and k3d on Ubuntu or Debian.
+
+```sh
+cd p3
+sudo bash scripts/install.sh       # once
+bash scripts/setup-cluster.sh      # k3d cluster, host 8080 -> ingress
+bash scripts/setup-argocd.sh       # Argo CD + the Application
+bash scripts/setup-dev.sh          # the dev namespace (Argo CD also creates it)
+curl http://localhost:8080/        # {"message": "v1", ...}
+```
+
+Change `mvpee/iot-app:v1` to `v2` in `p3/confs/deployment.yaml`, push, and within three minutes (or after Refresh in the Argo CD UI) the same curl says v2.
+
+Argo CD's UI: `kubectl port-forward -n argocd svc/argocd-server 8081:443`, then https://localhost:8081 as `admin`, with the password `setup-argocd.sh` prints.
+
+## Without VMs
+
+Parts 2 and 3 run on k3d with the same manifests, which is what CI does:
+
+```sh
+sh tests/p2.sh
+REVISION=main sh tests/p3.sh
+```

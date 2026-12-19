@@ -1,4 +1,7 @@
-# Glossary
+---
+title: "Glossary"
+description: "Short definitions of every term in this project: VMs, containers, Vagrant, K3s, k3d, pods, Deployments, Services, Ingress, Traefik, Argo CD and GitOps."
+---
 
 Quick definitions of all terms used in this project.
 
@@ -44,8 +47,7 @@ doesn't virtualize hardware - it just isolates the filesystem, network, and proc
 space. Much lighter than a VM (MBs vs GBs). Uses the OCI standard format, meaning
 Docker-built images work in Kubernetes and vice versa.
 
-What is the OCI standard format?
-<!-- TODO: Define -->
+**OCI** (Open Container Initiative) is the open standard for container images and runtimes. An image built by Docker is an OCI image, so containerd inside K3s can run it unchanged.
 
 ### Docker
 
@@ -153,8 +155,7 @@ You need an Ingress Controller for that.
 ### Ingress Controller
 
 The actual reverse proxy that reads Ingress rules and routes traffic. Examples:
-NGINX Ingress Controller, Traefik. In this project we use NGINX Ingress (but Traefik, which K3s includes
-by default, would also work — the subject doesn't mandate a specific one).
+NGINX Ingress Controller, Traefik. In this project we use Traefik, which K3s includes by default. NGINX Ingress would work as well; any controller that routes by Host header does.
 
 ---
 
@@ -262,8 +263,7 @@ Has a web UI for visualization.
 
 An ingress controller that K3s includes by default. In Part 2 we use Traefik
 as our Ingress Controller — since K3s ships it out of the box, no extra
-installation is needed. The subject only requires "access apps depending on
-the HOST", so any controller works.
+installation is needed. All Part 2 needs is routing by Host header, so any controller would work.
 
 ### NGINX Ingress Controller
 

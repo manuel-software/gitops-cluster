@@ -5,7 +5,7 @@ One VM running K3s in server mode with 3 web apps and host-based Ingress routing
 ## Requirements
 
 - Vagrant + VirtualBox
-- Hostname: your 42 login + `S` (default: `msousaS` — change in Vagrantfile)
+- Hostname: your login + `S` (default: `msousaS` — change in Vagrantfile)
 - VM IP: `192.168.56.110`
 - Box: `cloudicio/ubuntu-server` (works on both Intel and Apple Silicon)
 

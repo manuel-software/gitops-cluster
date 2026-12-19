@@ -1,1 +1,11 @@
 .vagrant
+# docs site and explorer (make docs)
+site/
+.serve/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/src/files.gen.json
+website/out/
+website/.next/
+node_modules/
