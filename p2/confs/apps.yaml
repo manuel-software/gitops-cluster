@@ -71,7 +71,7 @@ spec:
   type: ClusterIP
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# APP TWO — Deployment + Service (3 replicas as required by subject)
+# APP TWO — Deployment + Service (3 replicas)
 # ═══════════════════════════════════════════════════════════════════════════════
 ---
 apiVersion: apps/v1
@@ -79,7 +79,7 @@ kind: Deployment
 metadata:
   name: app-two
 spec:
-  replicas: 3             # 3 copies of this app (subject requirement).
+  replicas: 3             # 3 copies of this app.
                           # kubectl get pods will show 3 pods for app-two.
                           # The Service load-balances across all 3.
   selector:

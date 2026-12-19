@@ -1,0 +1,24 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "kubernetes-lab",
+    "title": [
+      "Three clusters,",
+      "one repo."
+    ],
+    "meta": "k3s · vagrant · traefik · k3d · argo cd",
+    "image": "../docs/assets/explorer.png",
+    "position": "18% 88%"
+  },
+  {
+    "out": "../docs/assets/og-demo.jpg",
+    "path": "kubernetes-lab/demo",
+    "title": [
+      "From a commit",
+      "to a pod."
+    ],
+    "meta": "the manifest line behind each step",
+    "image": "../docs/assets/explorer.png",
+    "position": "18% 88%"
+  }
+]

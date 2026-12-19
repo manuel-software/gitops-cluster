@@ -1,0 +1,15 @@
+---
+title: Explorer
+description: "The cluster explorer: step through ingress routing, a worker joining, an Argo CD rollout and self-heal, with the line in the repo behind every step."
+---
+
+![The explorer, on the Argo CD rollout, with the Application manifest](/assets/explorer.png)
+
+The [explorer](/demo/) draws the three parts as one diagram and walks through what happens, one step at a time:
+
+- **Requests**: [app1.com](/demo/#app1/1), [app2.com](/demo/#app2/1), [the bare IP](/demo/#default/1), [localhost:8080 on k3d](/demo/#p3/1), and [port 8888](/demo/#direct/1), which is refused
+- **Lifecycle**: [a worker joins](/demo/#join/1), [ship v2 with a commit](/demo/#v2/1), [someone scales by hand](/demo/#heal/1)
+
+Each step shows the file and line that makes it happen. Tap a box in the diagram to see its files. Every step has a link, and Share copies it.
+
+The page reads the manifests and scripts when it is built. If a line a step points at changes, the build and the tests fail until the step is updated.

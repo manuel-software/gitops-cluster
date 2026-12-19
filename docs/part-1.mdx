@@ -1,4 +1,7 @@
-# Part 1: K3s and Vagrant
+---
+title: "Part 1: K3s and Vagrant"
+description: "Part 1: two Vagrant VMs on a private network, a K3s server and a K3s agent that joins it with a token."
+---
 
 Setting up a two-node Kubernetes cluster with Vagrant.
 
@@ -173,10 +176,10 @@ cat /var/lib/rancher/k3s/server/node-token  # View join token (on server)
 
 ---
 
-## What the Evaluator Will Check
+## Checklist
 
 1. Two VMs are running (`vagrant status`)
 2. Both are in the same cluster (`kubectl get nodes -o wide` shows 2 nodes)
-3. Hostnames match your 42 login + S / SW
+3. Hostnames are a login + S (server) and + SW (worker)
 4. IPs are `192.168.56.110` and `192.168.56.111`
 5. You can explain what K3s is and how the cluster was formed

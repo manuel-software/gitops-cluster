@@ -1,0 +1,39 @@
+---
+title: Testing
+description: "How CI checks the project: shellcheck and manifest validation, then Part 2 and Part 3 on real k3d clusters on the GitHub runner."
+---
+
+The `Cluster` workflow runs on every push and pull request.
+
+| Job | What it checks |
+| --- | --- |
+| lint | shellcheck on every script; kubeconform (strict) on every manifest, the Argo CD Application against its CRD schema; both Vagrantfiles parse |
+| p2 | `tests/p2.sh`: the Part 2 manifests on k3d with its built-in Traefik |
+| p3 | `tests/p3.sh`: the repo's own Part 3 scripts, then Argo CD deploying the commit under test |
+
+## Part 2
+
+k3d runs K3s in Docker with the same Traefik as the VM, so the manifests are tested unchanged:
+
+- `Host: app1.com` gets *Hello from app one*, `app2.com` *app two*
+- any other Host, and the bare address, get *app three*
+- app two has 3 ready pods and its Service has 3 endpoints
+
+## Part 3
+
+The test runs `setup-cluster.sh` and `setup-argocd.sh` as a user would, with the Application pointed at the commit being tested, so Argo CD fetches this very change from GitHub. Then:
+
+- the Application is **Synced** and **Healthy**
+- the Deployment runs `mvpee/iot-app:v1` and its pod is ready
+- `curl localhost:8080` through the ingress returns `{"message": "v1", ...}`
+- after `kubectl scale --replicas=3`, self-heal brings it back to 1
+
+The first run of this test found two bugs: the image name in the Deployment did not exist on Docker Hub, and nothing told Argo CD to watch the repository. Both are fixed.
+
+## Part 1
+
+Part 1 needs two VirtualBox VMs, which hosted runners cannot start. CI lints its scripts and Vagrantfile; the explorer walks through the join step by step.
+
+## Docs and explorer
+
+The `Docs and demo` workflow builds this site, runs Playwright on it (every page, link and preview tag; every explorer step must still point at a real line in the repo), deploys `main`, then runs the same tests against the live site.

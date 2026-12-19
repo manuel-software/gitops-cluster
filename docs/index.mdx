@@ -1,0 +1,41 @@
+---
+title: Three Kubernetes clusters
+description: "K3s on two Vagrant VMs joined by a token, K3s with three apps behind one Traefik ingress, and k3d with Argo CD deploying from git. Both of the last two run in CI on k3d."
+---
+
+<Hero
+  label="kubernetes lab"
+  title={<>Three clusters,<br />one repo.</>}
+  lead="A first look at Kubernetes in three steps. Two virtual machines become one K3s cluster. One machine serves three web apps on one IP, picked by the Host header. Then a cluster in Docker runs Argo CD, which deploys an app from this repository and rolls out a new version when a commit changes its tag. Team project."
+  image="assets/explorer.png"
+  imageAlt="The cluster explorer: scenarios on the left with a diagram of the three parts, and the Argo CD Application manifest with the watched path highlighted"
+  demo="demo/"
+  github="https://github.com/mlrcbsousa/inception-of-things"
+/>
+
+<Spec items={[["part 1", "Vagrant, 2 VMs, K3s server + agent"], ["part 2", "K3s, 3 apps, Traefik Ingress by Host"], ["part 3", "k3d, Argo CD, GitOps from GitHub"], ["tests", "parts 2 and 3 on real k3d clusters in CI"]]} />
+
+## Start here
+
+<Cards>
+  <Card title="Usage" href="/usage/">
+    What you need, and the commands for each part.
+  </Card>
+  <Card title="Part 1" href="/part-1/">
+    Two VMs, a server, and a worker that joins it.
+  </Card>
+  <Card title="Part 2" href="/part-2/">
+    Three apps behind one ingress.
+  </Card>
+  <Card title="Part 3" href="/part-3/">
+    Argo CD deploying from git.
+  </Card>
+  <Card title="Explorer" href="/explorer/">
+    Every scenario step by step, with the manifest line behind it.
+  </Card>
+  <Card title="Testing" href="/testing/">
+    How CI runs the clusters.
+  </Card>
+</Cards>
+
+Team project by [mlrcbsousa](https://github.com/mlrcbsousa) and [MVPee](https://github.com/MVPee). Personal learning project.

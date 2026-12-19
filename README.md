@@ -1,26 +1,25 @@
-# Inception-of-Things
+# kubernetes lab
 
-A 42 System Administration project introducing Kubernetes with K3s, K3d, Vagrant, and Argo CD.
+Three small Kubernetes clusters, one per folder:
 
-## Structure
+- **p1/**: two Vagrant VMs on a private network, a K3s server and a worker that joins it with a token
+- **p2/**: K3s on one VM with three apps behind a Traefik Ingress, picked by the Host header (app two runs three replicas)
+- **p3/**: k3d in Docker with Argo CD, which deploys `p3/confs` from this repository and rolls out a new version when a commit changes the image tag
 
+**Docs:** https://mlrcbsousa.github.io/inception-of-things/ · **Explorer:** https://mlrcbsousa.github.io/inception-of-things/demo/ (every step, with the manifest line behind it)
+
+## Run
+
+```sh
+cd p1 && make up                     # two VMs
+cd p2 && make up && make test        # three apps, one IP
+cd p3 && sudo bash scripts/install.sh && bash scripts/setup-cluster.sh && bash scripts/setup-argocd.sh
 ```
-├── p1/          # Part 1: K3s cluster with 2 VMs (Server + Worker)
-├── p2/          # Part 2: K3s with 3 apps and Ingress routing
-├── p3/          # Part 3: K3d with Argo CD (GitOps)
-└── docs/        # Documentation and study guide
-```
 
-## Documentation
+Parts 2 and 3 also run without VMs on k3d, as CI does: `make test` (needs docker, k3d, kubectl).
 
-See [docs/](docs/README.md) for:
-- Glossary of all terms
-- Concept explanations
-- Defense Q&A preparation
+## Docs
 
-## Quick Start
+`docs/` holds the pages (glossary, prerequisites, one page per part, questions); `make docs` builds the site and `make help` lists every target.
 
-Each part has its own README with usage instructions:
-- [Part 1](p1/README.md)
-- [Part 2](p2/README.md)
-- [Part 3](p3/README.md)
+Team project by [mlrcbsousa](https://github.com/mlrcbsousa) and [MVPee](https://github.com/MVPee). Personal learning project.

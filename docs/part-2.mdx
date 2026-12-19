@@ -1,4 +1,7 @@
-# Part 2: K3s and Three Applications
+---
+title: "Part 2: K3s and Three Applications"
+description: "Part 2: K3s on one VM running three apps behind a Traefik Ingress that routes by Host header, with three replicas of app two."
+---
 
 Deploying apps with host-based routing using Ingress.
 
@@ -56,7 +59,7 @@ there's no separate agent VM.
 
 In Part 1, the server and agent were separate VMs to demonstrate cluster
 formation. In Part 2, one VM does both roles. A K3s server node can also run
-pods — it's both the brain and the muscle. The subject requires only 1 machine.
+pods — it's both the brain and the muscle. Part 2 uses only one machine.
 
 ### Deployment
 
@@ -100,7 +103,7 @@ The actual reverse proxy that implements Ingress rules.
 - K3s includes Traefik by default (runs as a pod in `kube-system` namespace).
 - Traefik listens on port 80/443 on the node's IP (via hostPort).
 - When a request arrives, Traefik checks the Host header against Ingress rules.
-- The subject says "access apps depending on the HOST" — Traefik makes this work.
+- That is how one IP serves three apps, picked by the Host header.
 
 ### The Full Request Journey
 
@@ -191,7 +194,7 @@ kubectl get pods -o wide
 kubectl get svc
 # or: make services
 
-# Check ingress (REQUIRED for defense!)
+# Check the ingress
 kubectl get ingress
 kubectl describe ingress app-ingress
 # or: make ingress

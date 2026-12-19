@@ -35,7 +35,7 @@ expect "app pod is ready" "$(kubectl -n dev get deployment mvan-pee-app -o jsonp
 retry 20 curl -sf -o /dev/null --max-time 5 http://localhost:8080/ || true
 body=$(curl -s --max-time 5 http://localhost:8080/ || true)
 echo "  app says: $body"
-expect "ingress on :8080 reaches the app" "$body" "v1"
+expect "ingress on :8080 reaches the app, which says v1" "$body" "\"message\":\"v1\""
 
 # selfHeal: a change made by hand is undone from git
 kubectl -n dev scale deployment mvan-pee-app --replicas=3 >/dev/null
