@@ -2,7 +2,7 @@
 
 K3d-based Kubernetes setup with Argo CD and a `dev` namespace application.
 
-## Subject requirements covered by this folder
+## What this part covers
 
 - K3d workflow (without Vagrant)
 - Installation script for required tools (`scripts/install.sh`):
@@ -19,7 +19,8 @@ K3d-based Kubernetes setup with Argo CD and a `dev` namespace application.
 - `scripts/setup-cluster.sh` - creates K3d cluster
 - `scripts/setup-argocd.sh` - installs Argo CD in `argocd`
 - `scripts/setup-dev.sh` - creates `dev` namespace
-- `confs/deployment.yaml` - app deployment (`mvan-pee/iot-app:v1` by default)
+- `argocd/application.yaml` - the Argo CD Application that syncs `confs/` into `dev`
+- `confs/deployment.yaml` - app deployment (`mvpee/iot-app:v1` by default)
 - `confs/service.yaml` - ClusterIP service on port `8888`
 - `confs/ingress.yaml` - ingress routing to the app service
 
@@ -29,7 +30,7 @@ K3d-based Kubernetes setup with Argo CD and a `dev` namespace application.
 cd p3
 sudo bash scripts/install.sh
 bash scripts/setup-cluster.sh
-bash scripts/setup-argocd.sh
+bash scripts/setup-argocd.sh   # also creates the Application
 bash scripts/setup-dev.sh
 ```
 
@@ -52,7 +53,7 @@ echo
 ## Version update demo (v1 -> v2)
 
 ```bash
-sed -i 's/mvan-pee\\/iot-app:v1/mvan-pee\\/iot-app:v2/g' confs/deployment.yaml
+sed -i 's#mvpee/iot-app:v1#mvpee/iot-app:v2#' confs/deployment.yaml
 ```
 
 Commit and push to the Git repository watched by Argo CD, then confirm rollout:
@@ -60,4 +61,5 @@ Commit and push to the Git repository watched by Argo CD, then confirm rollout:
 ```bash
 kubectl get pods -n dev
 kubectl describe deployment mvan-pee-app -n dev
+kubectl get application iot-app -n argocd   # Synced / Healthy
 ```

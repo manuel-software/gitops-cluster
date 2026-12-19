@@ -26,7 +26,7 @@ echo "=========================================="
 echo ""
 
 # Check if cluster already exists
-if k3d cluster list | grep -q "$CLUSTER_NAME"; then
+if k3d cluster get "$CLUSTER_NAME" >/dev/null 2>&1; then
     echo_info "Cluster '$CLUSTER_NAME' already exists."
     read -p "Do you want to delete and recreate it? (y/N): " -n 1 -r
     echo

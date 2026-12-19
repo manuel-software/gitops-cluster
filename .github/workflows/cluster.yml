@@ -1,0 +1,62 @@
+name: Cluster
+
+# Lints every script and manifest, then runs Part 2 and Part 3 on real k3d
+# clusters on the runner: Host-header routing through Traefik, and Argo CD
+# syncing p3/confs from this repo at the commit under test.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  K3D_VERSION: v5.8.3
+  KUBECONFORM_VERSION: v0.7.0
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck -S warning p1/scripts/*.sh p2/scripts/*.sh p3/scripts/*.sh && shellcheck -s sh tests/*.sh
+      - name: kubeconform
+        run: |
+          curl -sSL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" | tar -xz kubeconform
+          ./kubeconform -strict -summary p2/confs p3/confs
+          # the Application is a CRD: validate it against the Argo CD schema catalogue
+          ./kubeconform -strict -summary \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            p3/argocd
+      - name: Vagrantfiles parse
+        run: ruby -c p1/Vagrantfile && ruby -c p2/Vagrantfile
+
+  p2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: k3d
+        run: curl -sSL -o /usr/local/bin/k3d "https://github.com/k3d-io/k3d/releases/download/${K3D_VERSION}/k3d-linux-amd64" && chmod +x /usr/local/bin/k3d
+      - run: sh tests/p2.sh
+
+  p3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: k3d
+        run: curl -sSL -o /usr/local/bin/k3d "https://github.com/k3d-io/k3d/releases/download/${K3D_VERSION}/k3d-linux-amd64" && chmod +x /usr/local/bin/k3d
+      - name: Argo CD deploys this commit
+        env:
+          # the PR head is a real commit in this repo; Argo CD fetches it from GitHub
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: sh tests/p3.sh
+      - if: failure()
+        run: |
+          kubectl -n argocd get application iot-app -o yaml || true
+          kubectl -n dev get all,ingress || true
+          kubectl -n dev describe pods || true

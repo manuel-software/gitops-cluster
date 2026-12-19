@@ -29,7 +29,7 @@ if ! kubectl cluster-info &> /dev/null; then
 fi
 
 # Step 1: Create argocd namespace
-echo_info "[1/5] Creating argocd namespace..."
+echo_info "[1/4] Creating argocd namespace..."
 if kubectl get namespace argocd &> /dev/null; then
     echo_warning "Namespace 'argocd' already exists"
 else
@@ -39,7 +39,7 @@ fi
 echo ""
 
 # Step 2: Install Argo CD
-echo_info "[2/5] Installing Argo CD..."
+echo_info "[2/4] Installing Argo CD..."
 if kubectl get deployment argocd-server -n argocd &> /dev/null 2>&1; then
     echo_warning "Argo CD already installed"
 else
@@ -50,11 +50,18 @@ fi
 echo ""
 
 # Step 3: Wait for Argo CD to be ready
-echo_info "[3/5] Waiting for Argo CD to be ready (this may take 1-2 minutes)..."
+echo_info "[3/4] Waiting for Argo CD to be ready (this may take 1-2 minutes)..."
 kubectl wait --for=condition=available --timeout=300s \
     deployment/argocd-server -n argocd \
     || echo_warning "Timeout waiting for Argo CD (it may still be starting)"
 echo_success "Argo CD is ready"
+echo ""
+
+# Step 4: Point Argo CD at the app in git
+echo_info "[4/4] Creating the iot-app Application (watches p3/confs)..."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+kubectl apply -f "$SCRIPT_DIR/../argocd/application.yaml" || echo_error "Failed to create the Application"
+echo_success "Application created; Argo CD syncs dev from git"
 echo ""
 
 # Get VM IP
