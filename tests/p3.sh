@@ -26,8 +26,18 @@ bash p3/scripts/setup-dev.sh >/dev/null
 ok "setup-dev.sh"
 
 status() { kubectl -n argocd get application iot-app -o jsonpath='{.status.sync.status}/{.status.health.status}' 2>/dev/null; }
-retry 60 sh -c "kubectl -n argocd get application iot-app -o jsonpath='{.status.sync.status}/{.status.health.status}' | grep -q 'Synced/Healthy'" || true
+# A first comparison that fails (repo server or cluster DNS still starting)
+# leaves the app at Unknown until the next poll, 3 minutes or more later.
+# Ask Argo CD to look again on every try, like "Refresh" in the UI.
+synced() {
+  kubectl -n argocd annotate application iot-app argocd.argoproj.io/refresh=normal --overwrite >/dev/null 2>&1 || true
+  status | grep -q 'Synced/Healthy'
+}
+retry 60 synced || true
 expect "Application is Synced and Healthy" "$(status)" "Synced/Healthy"
+if [ "$(status)" != "Synced/Healthy" ]; then
+  kubectl -n argocd get application iot-app -o jsonpath='{range .status.conditions[*]}  condition: {.type}: {.message}{"\n"}{end}' || true
+fi
 echo "  deployed revision: $(kubectl -n argocd get application iot-app -o jsonpath='{.status.sync.revision}')"
 expect "app runs image v1" "$(kubectl -n dev get deployment mvan-pee-app -o jsonpath='{.spec.template.spec.containers[0].image}')" "mvpee/iot-app:v1"
 expect "app pod is ready" "$(kubectl -n dev get deployment mvan-pee-app -o jsonpath='{.status.readyReplicas}')" "1"
