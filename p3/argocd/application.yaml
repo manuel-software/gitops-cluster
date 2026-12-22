@@ -13,7 +13,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/mlrcbsousa/inception-of-things.git
+    repoURL: https://github.com/mlrcbsousa/gitops-cluster.git
     targetRevision: main   # the CI test points this at the commit under test
     path: p3/confs
   destination:

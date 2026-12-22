@@ -1,4 +1,4 @@
-# IoT Application Deployment
+# Demo app Deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -6,7 +6,7 @@ metadata:
   namespace: dev
   labels:
     app: iot-app
-    project: inception-of-things
+    project: gitops-cluster
     author: mvan-pee
 spec:
   replicas: 1

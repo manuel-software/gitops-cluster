@@ -1,4 +1,4 @@
-# IoT Application Service
+# Demo app Service
 apiVersion: v1
 kind: Service
 metadata:
@@ -6,7 +6,7 @@ metadata:
   namespace: dev
   labels:
     app: iot-app
-    project: inception-of-things
+    project: gitops-cluster
 spec:
   selector:
     app: iot-app
