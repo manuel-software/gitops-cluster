@@ -1,7 +1,7 @@
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
-const basePath = process.env.DOCS_BASE_PATH ?? "/inception-of-things";
+const basePath = process.env.DOCS_BASE_PATH ?? "/gitops-cluster";
 
 /** @type {import('next').NextConfig} */
 const config = {

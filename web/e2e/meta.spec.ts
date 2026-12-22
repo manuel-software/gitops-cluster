@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // tags. Every public page must have them, with absolute URLs and a 1200×630
 // image that actually loads.
 const pages = ["", "usage/", "part-3/", "explorer/", "demo/"];
-const SITE = (process.env.SITE_URL_CANONICAL ?? "https://mlrcbsousa.github.io/inception-of-things").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL_CANONICAL ?? "https://mlrcbsousa.github.io/gitops-cluster").replace(/\/$/, "");
 
 for (const path of pages)
   test(`/${path} has link-preview tags`, async ({ page, baseURL }) => {
