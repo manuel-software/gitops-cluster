@@ -2,7 +2,7 @@
 
 Two VMs managed by Vagrant, with K3s server on the first node and K3s agent on the second node.
 
-## Subject requirements covered
+## Requirements covered
 
 - 2 machines launched with Vagrant
 - Hostnames: `rperez-tS` and `rperez-tSW` (login + `S` / `SW`)
