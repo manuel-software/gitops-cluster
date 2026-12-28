@@ -31,21 +31,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>/*DEMO_CSS*/</style>
 <style>
-  :root { --bg: #f4f4f1; --fg: #0a0a0b; --muted: #ebebe6; --muted-fg: #55555e; --faint: #696970; --border: #dcdcd6; --accent: #1d3fd8; --err: #b3261e; --ok: #1b7a3a;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0a0a0b; --fg: #f2f2f0; --muted: #141417; --muted-fg: #a1a1a8; --faint: #85858d; --border: #222226; --accent: #7b93ff; --err: #ff8a80; --ok: #6fd38f; } }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); font-variant-ligatures: none; }
-  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
-  .mark { font: 600 15px var(--mono); white-space: nowrap; } .mark b { color: var(--accent); font-weight: 600; } .mark .path { color: var(--muted-fg); font-weight: 400; }
+  /* Variables, dark mode, header, buttons, footer: @manuel-software/tokens demo.css (inlined above). */
+  body { font-variant-ligatures: none; }
   nav.top { display: flex; gap: 6px; margin-left: auto; }
-  button, .btn { font: 13px var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; min-height: 40px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
-  button:hover, .btn:hover { border-color: var(--fg); } button:disabled { opacity: .5; cursor: default; }
+  button, .btn { padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center; }
   main { max-width: 1100px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 16px; }
   h1 { font: 600 clamp(24px, 6vw, 36px)/1.1 var(--mono); letter-spacing: -0.02em; margin: 4px 0 0; }
   .lead { color: var(--muted-fg); margin: 0; max-width: 62ch; }
-  .card { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: var(--muted); display: grid; gap: 10px; min-width: 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; background: var(--muted); display: grid; gap: 10px; min-width: 0; }
   h2 { font: 600 16px var(--mono); margin: 0; }
   .scen { display: flex; flex-wrap: wrap; gap: 6px; }
   .scen button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -60,31 +55,30 @@
   #map g.node { cursor: pointer; }
   #map g.node rect { fill: var(--bg); stroke: var(--border); stroke-width: 1.2; }
   #map g.node.vol rect { fill: var(--muted); }
-  #map g.node text.l { font: 600 12px var(--mono); fill: var(--fg); }
+  #map g.node text.l { font: 600 var(--text-meta) var(--mono); fill: var(--fg); }
   #map g.node.on rect { stroke: var(--accent); stroke-width: 2.5; }
   #map g.node.sel rect { fill: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
-  #map g.node.refused rect { stroke: var(--err); stroke-width: 2.5; }
+  #map g.node.refused rect { stroke: var(--destructive); stroke-width: 2.5; }
   #map #dot { fill: var(--accent); transition: cx .45s ease, cy .45s ease; }
-  #map #dot.refused { fill: var(--err); }
+  #map #dot.refused { fill: var(--destructive); }
   @media (prefers-reduced-motion: reduce) { #map #dot { transition: none; } }
   .ctrl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  #pos { font: 12px var(--mono); color: var(--muted-fg); margin-left: auto; }
-  #now { margin: 0; font-size: 15px; min-height: 3.1em; }
-  #now.ok::after { content: "  ✓ answered"; color: var(--ok); font: 600 13px var(--mono); }
-  #now.refused::after { content: "  ✗ refused"; color: var(--err); font: 600 13px var(--mono); }
+  #pos { font: var(--text-meta) var(--mono); color: var(--muted-fg); margin-left: auto; }
+  #now { margin: 0; font-size: var(--text-body); min-height: 3.1em; color: var(--fg); }
+  #now.ok::after { content: "  ✓ answered"; color: var(--success); font: 600 var(--text-ui) var(--mono); }
+  #now.refused::after { content: "  ✗ refused"; color: var(--destructive); font: 600 var(--text-ui) var(--mono); }
   #steps { margin: 0; padding-left: 1.6em; display: grid; gap: 4px; font-size: 14px; }
   #steps li { color: var(--muted-fg); cursor: pointer; } #steps li.on { color: var(--fg); } #steps li.cur { color: var(--fg); font-weight: 600; }
-  #steps li::marker { font: 12px var(--mono); }
+  #steps li::marker { font: var(--text-meta) var(--mono); }
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tabs button { min-height: 34px; padding: 4px 10px; font-size: 12px; }
-  .tabs button[aria-selected=true] { border-color: var(--accent); color: var(--accent); }
-  #code { position: relative; margin: 0; font: 12px/1.5 var(--mono); background: #0a0a0b; color: #d8d8d2; border-radius: 6px; padding: 8px 0; overflow: auto; max-height: 420px; tab-size: 4; }
+  .tabs button { min-height: 34px; padding: 4px 10px; font-size: var(--text-meta); }
+  .tabs button[aria-selected=true] { border-color: var(--accent); color: var(--accent-text); }
+  /* The source pane is dark in both themes (class="dark": the tokens' dark values). */
+  #code { position: relative; margin: 0; font: var(--text-meta)/1.5 var(--mono); background: var(--background); color: var(--syntax-variable); color-scheme: dark; border-radius: var(--radius); padding: 8px 0; overflow: auto; max-height: 420px; tab-size: 4; }
   #code span { display: block; padding: 0 12px 0 0; white-space: pre; }
-  #code span::before { content: attr(data-n); display: inline-block; width: 3.2em; padding-right: 10px; text-align: right; color: #6b6b73; user-select: none; }
-  #code span.hl { background: rgba(123, 147, 255, .22); box-shadow: inset 3px 0 #7b93ff; }
-  #where { font: 12px var(--mono); color: var(--muted-fg); margin: 0; }
-  footer { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--border); font: 12px var(--mono); color: var(--muted-fg); }
-  footer a { color: inherit; }
+  #code span::before { content: attr(data-n); display: inline-block; width: 3.2em; padding-right: 10px; text-align: right; color: var(--faint); user-select: none; }
+  #code span.hl { background: color-mix(in srgb, var(--accent) 22%, var(--background)); box-shadow: inset 3px 0 var(--accent); }
+  #where { font: var(--text-meta) var(--mono); color: var(--muted-fg); margin: 0; }
   @media (min-width: 960px) { .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; } }
 </style>
 </head>
@@ -108,7 +102,7 @@
     <h2>The line behind it</h2>
     <div class="tabs" id="tabs" role="tablist"></div>
     <p id="where"></p>
-    <pre id="code" tabindex="0"></pre>
+    <pre id="code" class="dark" tabindex="0"></pre>
     <details><summary>All steps</summary><ol id="steps"></ol></details>
   </section>
   </div>

@@ -1,6 +1,7 @@
 // Build one self-contained index.html: type-check, bundle with esbuild,
 // inline the bundle into the page, stamp the version.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 
@@ -34,7 +35,14 @@ execFileSync("npx", ["tsc", "--noEmit"], { stdio: "inherit" });
 mkdirSync("dist", { recursive: true });
 const out = await build({ entryPoints: ["src/boot.ts"], bundle: true, format: "iife", minify: true, write: false, target: "es2022" });
 const js = out.outputFiles[0].text.replace(/<\/script/g, "<\\/script");
+// Shared look: the tokens' demo stylesheet, inlined before the page's own <style>.
+const tokensCss = (f) => readFileSync(createRequire(import.meta.url).resolve(`@manuel-software/tokens/${f}`), "utf8");
+// The code panes stay dark in both themes: tokens.css's .dark block gives them the dark values.
+const darkScope = /^\.dark \{[\s\S]*?^\}/m.exec(tokensCss("tokens.css"))?.[0];
+if (!darkScope) throw new Error("no .dark block in @manuel-software/tokens/tokens.css");
+const demoCss = `${tokensCss("demo.css")}\n${darkScope}\n`;
 const html = readFileSync("index.template.html", "utf8")
+  .replace("/*DEMO_CSS*/", () => demoCss)
   .replace("/*BUNDLE*/", () => js)
   .replaceAll("__VERSION__", version)
   .replace("__SHA__", sha)
